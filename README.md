@@ -8,7 +8,7 @@
 **[Try it live →](https://tally-lake-seven.vercel.app)**
 
 **Notes that add up.** A personal note-taker where every line you write gets a
-time estimate in a ledger column on the right — so a to-do list turns into an
+time estimate in a ledger column on the right, so a to-do list turns into an
 honest picture of your day.
 
 Inspired by [Timely](https://github.com/chaekim96/Google-AI-Studio) (Google AI
@@ -17,20 +17,22 @@ estimator.
 
 ## Screenshots
 
-![Tally: notes on the left, the editor in the middle, and the Ledger's Day view on the right](docs/screenshots/overview.png)
+Screenshots use sample data: the notes and tasks are made up for the demo.
+
+![Tally with sample data: the notes list on the left, a sample note called Haas case competition prep with seven estimated tasks in the middle, and the Ledger's Day view with the tasks on a calendar on the right](docs/screenshots/overview.png)
 
 <table>
   <tr>
-    <td width="50%"><img src="docs/screenshots/day-view.png" alt="Day view with a block selected"><br><sub><b>Day view.</b> Capacity meter, an Unscheduled tray, and blocks you can drag, resize or nudge.</sub></td>
-    <td width="50%"><img src="docs/screenshots/summary.png" alt="Summary tab"><br><sub><b>Summary.</b> What's remaining, priorities, finish-by time, and where the time goes.</sub></td>
+    <td width="50%"><img src="docs/screenshots/day-view.png" alt="Day view with sample tasks: a 6h capacity meter, three unscheduled items in a tray, and the selected Build the financial model block on the calendar"><br><sub><b>Day view.</b> Capacity meter, an Unscheduled tray, and blocks you can drag, resize or nudge.</sub></td>
+    <td width="50%"><img src="docs/screenshots/summary.png" alt="Summary tab for a sample note: 5h 55m remaining, two priority items, totals, a 5:15 PM finish-by time, and time split by category"><br><sub><b>Summary.</b> What's remaining, priorities, finish-by time, and where the time goes.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/dark.png" alt="Tally in dark mode"><br><sub><b>Dark mode.</b> Appearance follows the system.</sub></td>
-    <td width="50%"><img src="docs/screenshots/sidebar-rail.png" alt="Minimized sidebar rail of date tiles"><br><sub><b>Sidebar rail.</b> Minimize the sidebar to date tiles; step through a day's notes with the pager.</sub></td>
+    <td width="50%"><img src="docs/screenshots/dark.png" alt="Tally in dark mode with sample notes"><br><sub><b>Dark mode.</b> Appearance follows the system.</sub></td>
+    <td width="50%"><img src="docs/screenshots/sidebar-rail.png" alt="The sidebar minimized to a rail of date tiles beside a sample note"><br><sub><b>Sidebar rail.</b> Minimize the sidebar to date tiles; step through a day's notes with the pager.</sub></td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/menu.png" alt="The More menu"><br><sub><b>More menu.</b> Sort, hide completed, copy as Markdown, delete.</sub></td>
-    <td width="50%" align="center"><img src="docs/screenshots/mobile.png" alt="Day view on a phone" width="46%"> <img src="docs/screenshots/mobile-notes.png" alt="Notes list on a phone" width="46%"><br><sub><b>On a phone.</b> The notes list and the Day view.</sub></td>
+    <td width="50%"><img src="docs/screenshots/menu.png" alt="The More menu open over a sample note, with sort, hide completed, copy as Markdown and delete"><br><sub><b>More menu.</b> Sort, hide completed, copy as Markdown, delete.</sub></td>
+    <td width="50%" align="center"><img src="docs/screenshots/mobile.png" alt="The Day view on a phone, with sample tasks on the calendar" width="46%"> <img src="docs/screenshots/mobile-notes.png" alt="The notes list on a phone, with sample notes grouped by day" width="46%"><br><sub><b>On a phone.</b> The notes list and the Day view.</sub></td>
   </tr>
 </table>
 
@@ -79,7 +81,7 @@ estimator.
 - Vite + React 19 + TypeScript, Tailwind v4, lucide icons
 - Vercel serverless functions in `api/` (Web-standard `POST(request)` handlers)
 - `@anthropic-ai/sdk` with structured outputs (`messages.parse` + zod) on
-  `claude-opus-5` — the key never reaches the browser
+  `claude-opus-5`. The key never reaches the browser
 
 ```
 src/            the app
@@ -96,7 +98,7 @@ docs/ROADMAP.md what's next, incl. the AI-execution layer
 npm run check   # typecheck + verify the api/ functions load under real Node ESM
 ```
 
-`api/` files must use explicit `.js` extensions on relative imports — Vite and
+`api/` files must use explicit `.js` extensions on relative imports. Vite and
 `tsc --noEmit` accept extensionless ones, but Node's ESM loader in a deployed
 function does not. `npm run verify:api` catches that before it ships.
 
@@ -122,7 +124,7 @@ backstop, set a monthly spend limit in the Anthropic Console.
 ```bash
 npm install
 cp .env.example .env.local   # add ANTHROPIC_API_KEY and TALLY_ACCESS_CODE
-npm run dev                  # http://localhost:5173 — /api/* is served by a Vite plugin
+npm run dev                  # http://localhost:5173 (/api/* is served by a Vite plugin)
 ```
 
 Without a key the app runs in offline (heuristic) mode.
@@ -152,9 +154,17 @@ The repo is set up for Vercel (framework preset: Vite). After importing:
 | `⇧↩` / `Esc` | Jump into the item's notes / back to the title |
 | `↑` `↓` (`⇧` for 1h) · `Delete` | Move or remove a focused block in the Day view |
 
+## Status
+
+- Live on Vercel. The v0.1 features in [docs/ROADMAP.md](docs/ROADMAP.md) are shipped.
+- Notes live only in this browser's local storage. There is no sync between
+  devices yet; use JSON backup to move them.
+- No automated tests. `npm run check` covers types and that the `api/`
+  functions load under Node.
+
 ## Roadmap
 
-See [docs/ROADMAP.md](docs/ROADMAP.md) — next up is an agent that can *do* the
+See [docs/ROADMAP.md](docs/ROADMAP.md). Next up is an agent that can *do* the
 task, not just size it.
 
 ---
