@@ -22,8 +22,8 @@ interface Props {
 }
 
 /**
- * Pull-down menu (pull-down-buttons.md, menus.md): title-style item labels,
- * a checkmark column for state, destructive items in red, full keyboard support.
+ * Pull-down menu (Sky menu): title-style item labels, a checkmark column for
+ * state, the destructive item last in red, full keyboard support.
  */
 export default function Menu({ label, trigger, entries, triggerClassName = '' }: Props) {
   const [open, setOpen] = useState(false);
@@ -36,9 +36,8 @@ export default function Menu({ label, trigger, entries, triggerClassName = '' }:
   const items = () => [...(listRef.current?.querySelectorAll<HTMLElement>('[role^="menuitem"]') ?? [])];
   const close = (refocus = true) => { setOpen(false); if (refocus) buttonRef.current?.focus(); };
 
-  // The menu renders in a portal: glass nested inside another glass surface (the
-  // toolbar capsule) can't blur the page behind it, because the outer
-  // backdrop-filter becomes its backdrop root.
+  // The menu renders in a portal: inside the toolbar capsule, its backdrop-filter
+  // would become the containing block and throw off the fixed position.
   useLayoutEffect(() => {
     if (!open || !buttonRef.current) return;
     const r = buttonRef.current.getBoundingClientRect();
@@ -92,11 +91,11 @@ export default function Menu({ label, trigger, entries, triggerClassName = '' }:
           aria-label={label}
           onKeyDown={onKeyDown}
           style={{ top: pos.top, right: pos.right }}
-          className="glass glass-regular fixed z-50 min-w-[232px] max-w-[calc(100vw-16px)] rounded-[14px] p-1.5 pop-in origin-top-right"
+          className="sky-menu fixed z-50 min-w-[232px] max-w-[calc(100vw-16px)] pop-in origin-top-right"
         >
           {entries.map((entry, n) => {
-            if (entry.kind === 'divider') return <div key={n} role="separator" className="my-1.5 mx-2 border-t-[0.5px] border-separator" />;
-            if (entry.kind === 'section') return <div key={n} className="px-2.5 pt-1.5 pb-1 text-[12px] font-semibold text-muted">{entry.label}</div>;
+            if (entry.kind === 'divider') return <hr key={n} role="separator" />;
+            if (entry.kind === 'section') return <div key={n} className="sky-kicker px-3 pt-2 pb-1">{entry.label}</div>;
             const role = entry.kind === 'radio' ? 'menuitemradio' : entry.kind === 'checkbox' ? 'menuitemcheckbox' : 'menuitem';
             return (
               <button
@@ -105,10 +104,10 @@ export default function Menu({ label, trigger, entries, triggerClassName = '' }:
                 aria-checked={entry.kind === 'item' ? undefined : !!entry.checked}
                 tabIndex={-1}
                 onClick={() => { entry.onSelect(); close(); }}
-                className={`w-full flex items-center gap-2 h-8 pl-1.5 pr-2.5 rounded-[8px] text-left text-[14px] outline-none hover:bg-fill focus:bg-fill ${entry.destructive ? 'text-danger' : 'text-ink'}`}
+                className={`gap-2 pl-2 outline-none focus:bg-wash ${entry.destructive ? 'sky-menu__danger' : ''}`}
               >
                 <span className="w-4 grid place-items-center shrink-0" aria-hidden>
-                  {entry.checked && <Check className="w-3.5 h-3.5" strokeWidth={2.5} />}
+                  {entry.checked && <Check className="w-3.5 h-3.5 text-fill" strokeWidth={2.5} />}
                 </span>
                 <span className="flex-1">{entry.label}</span>
                 {entry.icon && <span className="shrink-0 opacity-80" aria-hidden>{entry.icon}</span>}

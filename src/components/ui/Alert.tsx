@@ -11,7 +11,7 @@ interface Props {
 }
 
 /**
- * Apple-style alert (alerts.md): a short title, an optional message, and two
+ * Sky dialog for one decision: a short title, an optional message, and two
  * buttons. Cancel gets initial focus so a destructive action is never the
  * default (pull-down-buttons.md › confirm destructive intent).
  */
@@ -20,7 +20,7 @@ export default function Alert({ title, message, confirmLabel, destructive, onCon
   const ref = useModal<HTMLDivElement>(onCancel, () => cancelRef.current);
 
   return (
-    <div className="fixed inset-0 z-50 grid place-items-center bg-black/35 fade-in p-6" onMouseDown={(e) => e.target === e.currentTarget && onCancel()}>
+    <div className="fixed inset-0 z-50 grid place-items-center bg-scrim fade-in p-4" onMouseDown={(e) => e.target === e.currentTarget && onCancel()}>
       <div
         ref={ref}
         role="alertdialog"
@@ -28,19 +28,17 @@ export default function Alert({ title, message, confirmLabel, destructive, onCon
         aria-labelledby="alert-title"
         aria-describedby={message ? 'alert-message' : undefined}
         tabIndex={-1}
-        className="w-full max-w-[300px] bg-surface rounded-[18px] shadow-[0_24px_60px_rgb(17_17_16/0.25)] pop-in overflow-hidden outline-none"
+        className="sky-dialog flex flex-col gap-3.5 max-w-[420px] sheet-in outline-none"
       >
-        <div className="px-5 pt-5 pb-4 text-center">
-          <h2 id="alert-title" className="font-display text-[20px] font-normal leading-snug">{title}</h2>
-          {message && <p id="alert-message" className="text-[13px] text-ink-2 mt-1.5 leading-snug">{message}</p>}
-        </div>
-        <div className="grid grid-cols-2 border-t-[0.5px] border-separator">
-          <button ref={cancelRef} onClick={onCancel} className="h-11 text-[17px] text-ink hover:bg-fill">
+        <h2 id="alert-title" className="sky-title break-words">{title}</h2>
+        {message && <p id="alert-message" className="sky-meta">{message}</p>}
+        <div className="sky-btns justify-end mt-2">
+          <button ref={cancelRef} onClick={onCancel} className="sky-btn sky-btn--quiet">
             Cancel
           </button>
           <button
             onClick={onConfirm}
-            className={`h-11 text-[17px] font-semibold border-l-[0.5px] border-separator hover:bg-fill ${destructive ? 'text-danger' : 'text-ink'}`}
+            className={`sky-btn ${destructive ? 'sky-btn--danger' : ''}`}
           >
             {confirmLabel}
           </button>

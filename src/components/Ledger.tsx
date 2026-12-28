@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { ChevronLeft, LoaderCircle, RefreshCw, Sparkles, TriangleAlert } from 'lucide-react';
+import { ChevronLeft, Info, LoaderCircle, RefreshCw, Sparkles, TriangleAlert } from 'lucide-react';
 import type { Item, Note, Schedule, Settings } from '../../lib/types';
 import type { LedgerTab } from '../App';
 import DayView from './DayView';
@@ -38,7 +38,7 @@ export default function Ledger(props: Props) {
   }, []);
 
   if (!note) {
-    return <div className="flex-1 grid place-items-center text-[15px] text-muted px-6 text-center">Select a note to see its ledger.</div>;
+    return <div className="flex-1 grid place-items-center sky-meta px-6 text-center">Select a note to see its ledger.</div>;
   }
 
   return (
@@ -46,8 +46,8 @@ export default function Ledger(props: Props) {
       <header className="safe-pt shrink-0">
         <div className="h-14 px-2.5 flex items-center gap-1">
           <div className="md:hidden"><ToolButton label="Back to Note" onClick={onBack}><ChevronLeft className="w-5 h-5" /></ToolButton></div>
-          <h2 className="px-1.5 font-display text-[22px] font-normal tracking-[-0.01em]">Ledger</h2>
-          {pendingCount > 0 && <LoaderCircle className="w-4 h-4 text-muted ml-auto mr-2 animate-spin motion-reduce:animate-none" aria-label="Estimating" />}
+          <h2 className="px-1.5 sky-title">Ledger</h2>
+          {pendingCount > 0 && <LoaderCircle className="w-4 h-4 text-ink2 ml-auto mr-2 animate-spin motion-reduce:animate-none" aria-label="Estimating" />}
         </div>
         <Segmented value={tab} onChange={onTab} />
       </header>
@@ -86,7 +86,7 @@ function Segmented({ value, onChange }: { value: LedgerTab; onChange: (t: Ledger
         onChange(next);
         requestAnimationFrame(() => document.getElementById(`ledger-tab-${next}`)?.focus());
       }}
-      className="mx-4 grid grid-cols-2 p-[2px] rounded-[9px] bg-fill"
+      className="sky-tabs mx-4"
     >
       {tabs.map((t) => (
         <button
@@ -97,7 +97,7 @@ function Segmented({ value, onChange }: { value: LedgerTab; onChange: (t: Ledger
           aria-controls={`ledger-${t.v}`}
           tabIndex={value === t.v ? 0 : -1}
           onClick={() => onChange(t.v)}
-          className={`h-7 rounded-[7px] text-[13px] font-medium transition-colors ${value === t.v ? 'bg-raised shadow-[0_1px_3px_rgb(17_17_16/0.12),0_0_0_0.5px_var(--separator)] text-ink' : 'text-ink-2 hover:text-ink'}`}
+          className="sky-tab flex-1"
         >
           {t.label}
         </button>
@@ -119,15 +119,15 @@ function Summary({ note, settings, aiStatus, onEstimateAll, onReestimateAll, onO
   const quickWins = active.filter((i) => i.minutes != null && i.minutes > 0 && i.minutes <= 15);
   const deep = active.filter((i) => (i.minutes ?? 0) >= 90);
   const lowConf = active.filter((i) => i.confidence === 'low' && (i.minutes ?? 0) > 0);
-  const meter = over ? 'bg-danger' : 'bg-tint';
+  const meter = over ? 'bg-danger' : 'bg-fill';
 
   return (
     <div className="flex-1 min-h-0 overflow-y-auto">
       <div className="px-4 pb-6 space-y-6">
         {/* Remaining + capacity: the one bold number on screen */}
-        <section className="card p-4" aria-label="Time remaining">
-          <div className="text-[13px] font-medium text-muted">Remaining</div>
-          <div className="font-display tabular text-[48px] leading-[1.05] font-normal tracking-[-0.02em] mt-0.5">{fmtMinutes(t.remaining)}</div>
+        <section className="sky-card px-5 py-[18px]" aria-label="Time remaining">
+          <div className="text-[14px] font-medium text-ink2">Remaining</div>
+          <div className="text-[30px] leading-[1.15] font-semibold tracking-[-0.03em] mt-1">{fmtMinutes(t.remaining)}</div>
           <div className="mt-4">
             <div
               role="meter"
@@ -136,7 +136,7 @@ function Summary({ note, settings, aiStatus, onEstimateAll, onReestimateAll, onO
               aria-valuemax={cap}
               aria-valuenow={Math.min(t.remaining, cap)}
               aria-valuetext={over ? `Over capacity by ${fmtMinutes(t.remaining - cap)}` : `${Math.round(pct * 100)} percent of ${fmtMinutes(cap)}`}
-              className="h-2 rounded-full bg-fill overflow-hidden"
+              className="h-2.5 rounded-full bg-wash shadow-[inset_0_0_0_1px_var(--line)] overflow-hidden"
             >
               <div className={`h-full rounded-full transition-[width] duration-500 ${meter}`} style={{ width: `${pct * 100}%` }} />
             </div>
@@ -146,28 +146,28 @@ function Summary({ note, settings, aiStatus, onEstimateAll, onReestimateAll, onO
                   <TriangleAlert className="w-3.5 h-3.5" aria-hidden />Over by {fmtMinutes(t.remaining - cap)}
                 </span>
               ) : (
-                <span className="text-muted tabular">{t.remaining === 0 ? `Nothing left ${day}` : `${Math.round(pct * 100)}% of ${fmtMinutes(cap)} ${day}`}</span>
+                <span className="text-ink2 tabular-nums">{t.remaining === 0 ? `Nothing left ${day}` : `${Math.round(pct * 100)}% of ${fmtMinutes(cap)} ${day}`}</span>
               )}
-              <button onClick={adjust} className="text-ink underline underline-offset-[3px] decoration-1">Adjust</button>
+              <button onClick={adjust} className="sky-link">Adjust</button>
             </div>
-            {over && <p className="text-[13px] text-muted mt-1.5">That’s {(t.remaining / cap).toFixed(1)} days of focused work. Split it up or cut scope.</p>}
+            {over && <p className="sky-caption mt-1.5">That’s {(t.remaining / cap).toFixed(1)} days of focused work. Split it up or cut scope.</p>}
           </div>
         </section>
 
         {priorities.length > 0 && (
           <Group title="Priorities" footer="Mark an item with ! to !!! from its row.">
             {priorities.slice(0, 6).map((i) => (
-              <div key={i.id} className="inset-row flex items-center gap-2 min-h-11 px-4 py-2 text-[15px]">
+              <div key={i.id} className="flex items-center gap-2 min-h-11 px-4 py-2 text-[15px]">
                 <span className="text-ink font-semibold w-7 shrink-0" aria-label={`priority ${i.priority}`}>{PRIORITY_MARKS[i.priority ?? 0]}</span>
                 <span className={`truncate ${i.priority === 3 ? 'font-semibold' : ''}`}>{i.text}</span>
-                <span className="ml-auto tabular text-muted shrink-0">{fmtMinutes(i.minutes, { compact: true })}</span>
+                <span className="ml-auto font-mono text-[12px] text-ink2 shrink-0">{fmtMinutes(i.minutes, { compact: true })}</span>
               </div>
             ))}
           </Group>
         )}
 
         {/* Stats as a grouped list */}
-        <section className="card" aria-label="Summary">
+        <section className="sky-list" aria-label="Summary">
           <Row label="Total" value={fmtMinutes(t.total)} />
           <Row label="Completed" value={fmtMinutes(t.done)} tone={t.done ? 'text-ink' : undefined} />
           <Row label="Items" value={`${t.doneCount} of ${t.count}`} />
@@ -179,15 +179,15 @@ function Summary({ note, settings, aiStatus, onEstimateAll, onReestimateAll, onO
             <div className="p-4">
               <div className="flex h-2.5 rounded-full overflow-hidden gap-[2px]" aria-hidden>
                 {t.byCategory.map((c, n) => (
-                  <div key={c.category} className="bg-ink" style={{ width: `${(c.minutes / t.remaining) * 100}%`, opacity: shade(n) }} />
+                  <div key={c.category} style={{ width: `${(c.minutes / t.remaining) * 100}%`, background: shade(n) }} />
                 ))}
               </div>
               <ul className="mt-3 space-y-1.5">
                 {t.byCategory.map((c, n) => (
                   <li key={c.category} className="flex items-center gap-2 text-[14px]">
-                    <span className="bg-ink w-2.5 h-2.5 rounded-full" style={{ opacity: shade(n) }} aria-hidden />
+                    <span className="w-2.5 h-2.5 rounded-full" style={{ background: shade(n) }} aria-hidden />
                     <span>{c.category}</span>
-                    <span className="ml-auto tabular text-muted">{fmtMinutes(c.minutes, { compact: true })}</span>
+                    <span className="ml-auto font-mono text-[12px] text-ink2">{fmtMinutes(c.minutes, { compact: true })}</span>
                   </li>
                 ))}
               </ul>
@@ -208,42 +208,48 @@ function Summary({ note, settings, aiStatus, onEstimateAll, onReestimateAll, onO
 
         <div className="space-y-2">
           {t.unestimated > 0 && (
-            <button onClick={onEstimateAll} className="tap w-full h-11 rounded-[12px] bg-tint text-on-tint text-[15px] font-semibold flex items-center justify-center gap-2 hover:opacity-85 active:opacity-70">
+            <button onClick={onEstimateAll} className="tap sky-btn w-full">
               <Sparkles className="w-4 h-4" aria-hidden /> Estimate {t.unestimated} {t.unestimated === 1 ? 'Item' : 'Items'}
             </button>
           )}
           {t.count > 0 && (
-            <button onClick={onReestimateAll} className="tap w-full h-11 rounded-[12px] bg-fill text-ink text-[15px] font-medium flex items-center justify-center gap-2 hover:bg-fill-2">
+            <button onClick={onReestimateAll} className="tap sky-btn sky-btn--ghost w-full">
               <RefreshCw className="w-4 h-4" aria-hidden /> Re-estimate All
             </button>
           )}
           {lowConf.length > 0 && aiStatus.mode !== 'offline' && (
-            <p className="text-[13px] text-muted px-1 pt-1">
+            <p className="sky-caption px-1 pt-1">
               {lowConf.length} low-confidence {lowConf.length === 1 ? 'estimate' : 'estimates'}. More detail in those lines gives a tighter number.
             </p>
           )}
           {aiStatus.mode === 'offline' && (
-            <p className="text-[13px] text-muted px-1 pt-1">
-              <span className="text-ink font-semibold">Offline.</span> Estimates marked “~” are keyword guesses.{' '}
-              <button onClick={onOpenSettings} className="text-ink underline underline-offset-[3px] decoration-1">Add your key or the access code</button> to use Claude.
-            </p>
+            <div className="sky-notice text-[13px] px-3.5 gap-2.5">
+              <Info className="w-[18px] h-[18px]" aria-hidden />
+              <p>
+                <span className="font-semibold">Offline.</span> Estimates marked “~” are keyword guesses.{' '}
+                <button onClick={onOpenSettings} className="sky-link">Add your key or the access code</button> to use Claude.
+              </p>
+            </div>
           )}
         </div>
 
-        <p className="text-[12px] text-muted px-1 safe-pb">Estimates assume one focused person. Real days run about 20% longer.</p>
+        <p className="sky-caption px-1 safe-pb">Estimates assume one focused person. Real days run about 20% longer.</p>
       </div>
     </div>
   );
 }
 
-/** Category shares are drawn in ink, darkest first. Hue never carries meaning; the legend names every slice. */
-const shade = (n: number) => Math.max(0.5, 1 - n * 0.1);
+/**
+ * Category shares, largest first: fill for the biggest, stepping toward line-strong
+ * (both hold 3:1 on a card, so every step does). The legend names every slice.
+ */
+const shade = (n: number) => `color-mix(in srgb, var(--fill) ${Math.max(0, 100 - n * 20)}%, var(--line-strong))`;
 
 function Row({ label, value, tone }: { label: string; value: string; tone?: string }) {
   return (
-    <div className="inset-row flex items-center justify-between h-11 px-4 text-[15px]">
+    <div className="flex items-center justify-between h-11 px-4 text-[15px]">
       <span>{label}</span>
-      <span className={`tabular ${tone ?? 'text-muted'}`}>{value}</span>
+      <span className={`font-mono text-[13px] ${tone ?? 'text-ink2'}`}>{value}</span>
     </div>
   );
 }
@@ -251,18 +257,18 @@ function Row({ label, value, tone }: { label: string; value: string; tone?: stri
 function Group({ title, footer, children }: { title: string; footer?: string; children: React.ReactNode }) {
   return (
     <section aria-label={title}>
-      <h3 className="px-4 pb-1.5 text-[13px] font-semibold text-muted">{title}</h3>
-      <div className="card">{children}</div>
-      {footer && <p className="px-4 pt-1.5 text-[12px] text-muted">{footer}</p>}
+      <h3 className="px-4 pb-1.5 sky-kicker">{title}</h3>
+      <div className="sky-list">{children}</div>
+      {footer && <p className="px-4 pt-1.5 sky-caption">{footer}</p>}
     </section>
   );
 }
 
 function ItemLine({ item }: { item: Item }) {
   return (
-    <div className="inset-row flex items-center gap-3 min-h-11 px-4 py-2 text-[15px]">
+    <div className="flex items-center gap-3 min-h-11 px-4 py-2 text-[15px]">
       <span className="truncate">{item.text}</span>
-      <span className="ml-auto tabular text-muted shrink-0">{fmtMinutes(item.minutes, { compact: true })}</span>
+      <span className="ml-auto font-mono text-[12px] text-ink2 shrink-0">{fmtMinutes(item.minutes, { compact: true })}</span>
     </div>
   );
 }
