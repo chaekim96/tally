@@ -4,13 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#f8f8f6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#111110" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#bfdcf7" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#101c33" media="(prefers-color-scheme: dark)" />
     <meta name="description" content="Tally — notes that add up. Write a list, get a time estimate for every line." />
-    <!-- Brand type: Poppins for the UI and the Tally wordmark (600), Fraunces for headings and numbers -->
+    <!-- Sky Product type: Poppins at 400, 500 and 600 for every word -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&family=Fraunces:opsz,wght@9..144,400&display=swap" />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap" />
     <!-- PNG first for browsers without SVG favicons; SVG wins where supported -->
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -31,6 +31,7 @@
     <title>Tally</title>
   </head>
   <body>
+    <div class="sky-backdrop" aria-hidden="true"></div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

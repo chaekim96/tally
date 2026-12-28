@@ -17,7 +17,7 @@ interface Props {
 }
 
 /**
- * Settings as an inset grouped sheet (settings.md, sheets.md). Appearance is
+ * Settings as a Sky dialog: a bottom sheet on phones, grouped rows inside. Appearance is
  * intentionally absent: Tally follows the system (dark-mode.md).
  */
 export default function SettingsDialog({ settings, notes, aiStatus, onChange, onImport, onClose, onToast }: Props) {
@@ -57,18 +57,18 @@ export default function SettingsDialog({ settings, notes, aiStatus, onChange, on
     : 'Checking…';
 
   return (
-    <div className="fixed inset-0 z-40 flex items-end md:items-center justify-center bg-black/35 fade-in" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
+    <div className="fixed inset-0 z-40 flex items-end md:items-center justify-center bg-scrim fade-in" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
       <div
         ref={ref}
         role="dialog"
         aria-modal="true"
         aria-labelledby="settings-title"
         tabIndex={-1}
-        className="w-full md:w-[480px] max-h-[92vh] flex flex-col bg-grouped rounded-t-[14px] md:rounded-[14px] shadow-2xl sheet-in md:pop-in outline-none overflow-hidden"
+        className="w-full md:w-[520px] max-h-[92vh] flex flex-col bg-card-solid border border-line rounded-t-(--radius-28) md:rounded-(--radius-28) shadow-soft sheet-in outline-none overflow-hidden"
       >
-        <header className="relative h-14 shrink-0 flex items-center justify-center border-b-[0.5px] border-separator">
-          <h2 id="settings-title" className="font-display text-[22px] font-normal">Settings</h2>
-          <button ref={doneRef} onClick={onClose} className="tap absolute right-2 h-9 px-3 rounded-full text-[17px] font-semibold text-ink hover:bg-fill">
+        <header className="relative h-16 shrink-0 flex items-center justify-center border-b border-line">
+          <h2 id="settings-title" className="sky-title">Settings</h2>
+          <button ref={doneRef} onClick={onClose} className="tap sky-btn sky-btn--sm absolute right-4">
             Done
           </button>
         </header>
@@ -112,7 +112,7 @@ export default function SettingsDialog({ settings, notes, aiStatus, onChange, on
               ['Complete Item', '⌘↩'], ['Move Line', '⌥↑ · ⌥↓'], ['Estimate Again', '⌘E'], ['Break Down', '⌘B'], ['Add Note to Item', '⇧↩'],
               ['Move Block (Day View)', '↑ · ↓'], ['Resize Block', '⌥↑ · ⌥↓'],
             ].map(([label, keys]) => (
-              <Row key={label} label={label}><kbd className="tabular text-[15px] text-muted">{keys}</kbd></Row>
+              <Row key={label} label={label}><kbd className="text-[14px] text-ink2">{keys}</kbd></Row>
             ))}
           </Group>
         </div>
@@ -135,16 +135,16 @@ export default function SettingsDialog({ settings, notes, aiStatus, onChange, on
 function Group({ title, footer, children }: { title: string; footer?: string; children: React.ReactNode }) {
   return (
     <section aria-label={title}>
-      <h3 className="px-4 pb-1.5 text-[13px] font-semibold text-muted">{title}</h3>
-      <div className="card">{children}</div>
-      {footer && <p className="px-4 pt-1.5 text-[13px] text-muted leading-snug">{footer}</p>}
+      <h3 className="px-4 pb-1.5 sky-kicker">{title}</h3>
+      <div className="sky-list rounded-(--radius-18)">{children}</div>
+      {footer && <p className="px-4 pt-1.5 sky-caption">{footer}</p>}
     </section>
   );
 }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="inset-row flex items-center justify-between gap-3 min-h-11 pl-4 pr-3 py-1.5 text-[15px]">
+    <div className="flex items-center justify-between gap-3 min-h-12 pl-4 pr-3 py-1.5 text-[15px]">
       <span>{label}</span>
       {children}
     </div>
@@ -153,7 +153,7 @@ function Row({ label, children }: { label: string; children: React.ReactNode }) 
 
 function FieldRow({ label, value, placeholder, onChange }: { label: string; value: string; placeholder: string; onChange: (v: string) => void }) {
   return (
-    <label className="inset-row flex items-center gap-3 min-h-11 pl-4 pr-3 text-[15px]">
+    <label className="flex items-center gap-3 min-h-14 pl-4 pr-3 text-[15px]">
       <span className="shrink-0">{label}</span>
       <input
         type="password"
@@ -162,7 +162,7 @@ function FieldRow({ label, value, placeholder, onChange }: { label: string; valu
         value={value}
         onChange={(e) => onChange(e.target.value.trim())}
         placeholder={placeholder}
-        className="flex-1 min-w-0 h-8 bg-transparent text-right text-[15px] rounded-[6px] px-1"
+        className="sky-input flex-1 min-w-0 min-h-10 px-4 text-right"
       />
     </label>
   );
@@ -170,7 +170,7 @@ function FieldRow({ label, value, placeholder, onChange }: { label: string; valu
 
 function ActionRow({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
   return (
-    <button onClick={onClick} className="inset-row w-full min-h-11 px-4 text-left text-[15px] text-ink hover:bg-fill">
+    <button onClick={onClick} className="block w-full min-h-12 px-4 text-left text-[15px] font-medium text-ink hover:bg-wash">
       {children}
     </button>
   );

@@ -1,0 +1,167 @@
+/*
+ * Sky Product, the part Tally uses. Token values and component rules are copied
+ * from the design system's code/sky.css (tokens.json is its source of truth), so
+ * update them from there instead of inventing values here. Differences on
+ * purpose: no [data-theme] blocks (Tally follows the device and has no theme
+ * switch), no .sky scope (rules sit in @layer components so Tailwind utilities
+ * can adjust them), and no sky.js (React owns the behaviour).
+ */
+:root {
+  color-scheme: light dark;
+
+  /* Sky */
+  --ink: #0d1b2e;
+  --ink2: #44566e;
+  --bg: #eef7fe;
+  --line: rgb(20 70 130 / 0.14);
+  --line-strong: #6b7f99;
+  --accent: #064e8c;
+  --fill: #0b63b8;
+  --on-fill: #ffffff;
+  --card: rgb(255 255 255 / 0.78);
+  --card-solid: #ffffff;
+  --field: #ffffff;
+  --glass: rgb(255 255 255 / 0.66);
+  --glass-line: rgb(255 255 255 / 0.7);
+  --wash: rgb(11 99 184 / 0.08);
+  --scrim: rgb(8 18 36 / 0.42);
+  --sel: rgb(11 99 184 / 0.2);
+  --danger: #b3261e;
+  --on-danger: #ffffff;
+  --warn: #855000;
+  --sky1: #bfdcf7;
+  --sky2: #dcecfb;
+  --sky3: #f2f8fe;
+  --sky4: #ffffff;
+
+  --shadow: 0 30px 60px -28px rgb(10 60 120 / 0.35), 0 8px 20px -10px rgb(10 60 120 / 0.18);
+  --nav-sh: 0 10px 30px -12px rgb(10 60 120 / 0.35);
+  --edge: inset 0 0 0 0 transparent;
+  --stars: 0;
+
+  --radius-6: 6px;
+  --radius-12: 12px;
+  --radius-18: 18px;
+  --radius-24: 24px;
+  --radius-28: 28px;
+  --radius-pill: 999px;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Night */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ink: #f2f5fa;
+    --ink2: #a8b5c8;
+    --bg: #080c14;
+    --line: rgb(165 195 240 / 0.14);
+    --line-strong: #7488a6;
+    --accent: #6bbcff;
+    --fill: #6bbcff;
+    --on-fill: #06121f;
+    --card: rgb(20 30 50 / 0.74);
+    --card-solid: #111b2e;
+    --field: #0c1424;
+    --glass: rgb(16 25 43 / 0.68);
+    --glass-line: rgb(190 215 255 / 0.13);
+    --wash: rgb(107 188 255 / 0.1);
+    --scrim: rgb(2 5 10 / 0.66);
+    --sel: rgb(107 188 255 / 0.32);
+    --danger: #ff9a90;
+    --on-danger: #2b0705;
+    --warn: #f5bd57;
+    --sky1: #101c33;
+    --sky2: #0d1526;
+    --sky3: #0a101b;
+    --sky4: #080c14;
+
+    --shadow: 0 30px 60px -28px rgb(0 0 0 / 0.8), 0 8px 20px -10px rgb(0 0 0 / 0.55);
+    --nav-sh: 0 14px 34px -14px rgb(0 0 0 / 0.75);
+    --edge: inset 0 1px 0 rgb(255 255 255 / 0.06);
+    --stars: 0.85;
+  }
+}
+
+@layer components {
+  /* ---------- type ---------- */
+  .sky-subhead { font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.2; font-weight: 500; letter-spacing: -0.02em; }
+  .sky-title { font-size: 18.4px; line-height: 1.3; font-weight: 500; letter-spacing: -0.015em; }
+  .sky-meta { font-size: 15px; line-height: 1.55; color: var(--ink2); }
+  .sky-caption { font-size: 13px; line-height: 1.45; color: var(--ink2); }
+  .sky-kicker { font-size: 12.5px; line-height: 1.3; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink2); }
+  .sky-link { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+  .sky-link:hover { color: var(--fill); }
+
+  /* ---------- backdrop: the sky, behind everything; stars at night ---------- */
+  .sky-backdrop { position: fixed; inset: 0; z-index: -1; pointer-events: none; background: var(--sky-bg); }
+  .sky-backdrop::after {
+    content: ""; position: absolute; inset: 0; opacity: var(--stars);
+    background-image: radial-gradient(1.2px 1.2px at 12% 18%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 64% 9%, #fff 50%, transparent 51%), radial-gradient(1.4px 1.4px at 83% 42%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 34% 33%, #fff 50%, transparent 51%), radial-gradient(1px 1px at 48% 21%, #fff 50%, transparent 51%), radial-gradient(1.2px 1.2px at 91% 14%, #fff 50%, transparent 51%);
+    -webkit-mask-image: linear-gradient(#000, transparent 70%); mask-image: linear-gradient(#000, transparent 70%);
+  }
+
+  /* ---------- button ---------- */
+  .sky-btn { display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 44px; padding: 9px 20px; border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--ink); color: var(--bg); font-size: 15px; line-height: 1.55; font-weight: 500; white-space: nowrap; transition: transform 0.45s var(--ease), box-shadow 0.45s var(--ease), background-color 0.3s, border-color 0.3s; }
+  .sky-btn:hover { transform: translateY(-2px); box-shadow: var(--nav-sh); }
+  .sky-btn:active { transform: scale(0.97); transition-duration: 0.12s; }
+  .sky-btn--ghost { background: var(--card); border-color: var(--line); color: var(--ink); }
+  .sky-btn--ghost:hover { background: var(--card-solid); border-color: var(--line-strong); }
+  .sky-btn--quiet { background: transparent; color: var(--ink2); padding-inline: 14px; }
+  .sky-btn--quiet:hover { background: var(--wash); color: var(--ink); box-shadow: none; transform: none; }
+  .sky-btn--danger { background: var(--danger); color: var(--on-danger); }
+  .sky-btn--sm { min-height: 36px; padding: 6px 14px; font-size: 14px; gap: 7px; }
+  .sky-btn--icon { width: 44px; padding: 0; }
+  .sky-btn--icon.sky-btn--sm { width: 36px; padding: 0; }
+  .sky-btn:disabled { background: var(--wash); border-color: transparent; color: var(--ink2); transform: none; box-shadow: none; }
+  .sky-btns { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+
+  /* ---------- filter (small: a row's category) ---------- */
+  .sky-filter { display: inline-flex; align-items: center; gap: 7px; min-height: 24px; padding: 2px 8px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--card); color: var(--ink2); font-size: 12px; line-height: 1.3; font-weight: 500; white-space: nowrap; transition: color 0.3s, border-color 0.3s, transform 0.45s var(--ease); }
+  .sky-filter:hover { color: var(--ink); border-color: var(--line-strong); }
+  .sky-filter:active { transform: scale(0.97); }
+
+  /* ---------- tabs ---------- */
+  .sky-tabs { display: flex; gap: 2px; padding: 4px; border: 1px solid var(--line); border-radius: var(--radius-pill); background: var(--card); }
+  .sky-tab { min-height: 36px; padding: 7px 16px; border-radius: var(--radius-pill); color: var(--ink2); font-size: 14px; line-height: 1.3; font-weight: 500; white-space: nowrap; transition: background-color 0.3s, color 0.3s; }
+  .sky-tab:hover { color: var(--ink); }
+  .sky-tab[aria-selected="true"] { background: var(--fill); color: var(--on-fill); }
+  .sky-tab:focus-visible { outline: 2px solid currentColor; outline-offset: -4px; }
+
+  /* ---------- fields ---------- */
+  .sky-input { width: 100%; min-height: 44px; padding: 9px 18px; border: 1px solid var(--line-strong); border-radius: var(--radius-pill); background: var(--field); color: var(--ink); font-size: 16px; line-height: 1.5; transition: border-color 0.3s; }
+  .sky-input:hover { border-color: var(--ink2); }
+  .sky-input:focus-visible { outline-offset: 1px; border-color: var(--fill); }
+  .sky-control { position: relative; display: block; }
+  .sky-control > svg:first-of-type { position: absolute; top: 50%; left: 16px; translate: 0 -50%; color: var(--ink2); pointer-events: none; }
+  .sky-control > svg ~ .sky-input { padding-left: 44px; }
+
+  /* ---------- card, list ---------- */
+  .sky-card { padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--radius-24); background: var(--card); box-shadow: var(--edge); min-width: 0; }
+  .sky-list { border: 1px solid var(--line); border-radius: var(--radius-24); background: var(--card); box-shadow: var(--edge); overflow: hidden; }
+  .sky-list > * + * { border-top: 1px solid var(--line); }
+  .sky-list :focus-visible { outline-offset: -2px; }
+
+  /* ---------- empty, notice, toast ---------- */
+  .sky-empty { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 48px 24px; border: 1px dashed var(--line-strong); border-radius: var(--radius-24); text-align: center; }
+  .sky-empty p { max-width: 44ch; }
+  .sky-notice { display: flex; align-items: flex-start; gap: 12px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 16px; background: var(--card-solid); font-size: 15px; line-height: 1.5; }
+  .sky-notice > svg { flex: none; margin-top: 2px; color: var(--ink2); }
+  .sky-toast { display: flex; align-items: center; gap: 12px; max-width: min(100%, 560px); padding: 8px 8px 8px 18px; border: 1px solid var(--line); border-radius: var(--radius-18); background: var(--card-solid); color: var(--ink); box-shadow: var(--edge), var(--nav-sh); font-size: 15px; line-height: 1.45; }
+
+  /* ---------- dialog, menu ---------- */
+  .sky-dialog { width: 100%; max-width: 560px; padding: 24px; border: 1px solid var(--line); border-radius: var(--radius-28); background: var(--card-solid); color: var(--ink); box-shadow: var(--edge), var(--shadow); }
+  .sky-menu { padding: 6px; border: 1px solid var(--line); border-radius: var(--radius-18); background: var(--card-solid); color: var(--ink); box-shadow: var(--edge), var(--nav-sh); }
+  .sky-menu button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 38px; padding: 7px 12px; border-radius: var(--radius-12); color: var(--ink); font-size: 14px; line-height: 1.3; font-weight: 500; text-align: left; }
+  .sky-menu button:is(:hover, :focus-visible) { background: var(--wash); }
+  .sky-menu button:focus-visible { outline-offset: -2px; }
+  .sky-menu hr { height: 1px; margin: 6px 12px; border: 0; background: var(--line); }
+  .sky-menu .sky-menu__danger { color: var(--danger); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sky-btn:is(:hover, :active), .sky-filter:active { transform: none !important; }
+}
+
+@media (forced-colors: active) {
+  .sky-tab[aria-selected="true"], [aria-current] { outline: 2px solid Highlight; outline-offset: -2px; }
+}

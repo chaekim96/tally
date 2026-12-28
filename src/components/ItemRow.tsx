@@ -28,8 +28,6 @@ interface Props {
   onOpenDay: (date: string) => void;
 }
 
-const INDENT = 28;
-
 export default function ItemRow(p: Props) {
   const { item } = p;
   const [editing, setEditing] = useState(false);
@@ -72,14 +70,10 @@ export default function ItemRow(p: Props) {
 
   return (
     <div
-      className="row group relative flex items-start gap-1"
-      style={{ paddingLeft: item.indent ? INDENT : 0 }}
+      className={`row group relative flex items-start gap-1 pr-1.5 md:pr-4 border-t border-line transition-colors hover:bg-wash ${item.indent ? 'pl-8 md:pl-11' : 'pl-1 md:pl-4'}`}
       onFocus={() => setActive(true)}
       onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) setActive(false); }}
     >
-      {/* Inset separator starts at the text, like Reminders (lists-and-tables.md) */}
-      <span aria-hidden className="absolute bottom-0 right-0 border-b-[0.5px] border-separator" style={{ left: (item.indent ? INDENT : 0) + 36 }} />
-
       <div className="h-[var(--line-h)] grid place-items-center shrink-0">
         <button
           role="checkbox"
@@ -88,13 +82,13 @@ export default function ItemRow(p: Props) {
           onClick={p.onToggle}
           className="tap w-8 h-8 grid place-items-center rounded-full"
         >
-          <span className={`w-[21px] h-[21px] rounded-full grid place-items-center transition-colors ${item.done ? 'bg-tint text-on-tint' : 'border-[1.5px] border-control group-hover:border-ink-2'}`}>
+          <span className={`w-[22px] h-[22px] rounded-(--radius-6) border-[1.5px] grid place-items-center transition-colors ${item.done ? 'bg-fill border-fill text-on-fill' : 'bg-field border-line-strong group-hover:border-ink2'}`}>
             {item.done && <Check className="w-3 h-3" strokeWidth={3.25} />}
           </span>
         </button>
       </div>
 
-      <div className="flex-1 min-w-0 ml-1.5">
+      <div className="flex-1 min-w-0 md:ml-1.5">
         <div className="flex items-center">
         {/* Reminders-style priority marks: shape, not just color, carries the level (color.md) */}
         {priority > 0 && (
@@ -102,7 +96,7 @@ export default function ItemRow(p: Props) {
             onClick={cyclePriority}
             aria-label={`Priority: ${PRIORITY_NAMES[priority]}. Change priority`}
             title={`${PRIORITY_NAMES[priority]} priority`}
-            className={`row-text shrink-0 h-[var(--line-h)] pr-1.5 font-semibold tracking-[-0.04em] ${item.done ? 'text-muted' : 'text-ink'}`}
+            className={`row-text shrink-0 h-[var(--line-h)] pr-1.5 font-semibold tracking-[-0.04em] ${item.done ? 'text-ink2' : 'text-ink'}`}
           >
             {PRIORITY_MARKS[priority]}
           </button>
@@ -122,7 +116,7 @@ export default function ItemRow(p: Props) {
           placeholder={item.indent ? 'Subtask' : 'New item'}
           aria-label={item.indent ? 'Subtask' : 'Item'}
           spellCheck={false}
-          className={`bare row-text block w-full min-w-0 h-[var(--line-h)] text-ellipsis bg-transparent outline-none ${priority === 3 && !item.done ? 'font-semibold' : ''} ${item.done ? 'text-muted' : item.indent ? 'text-ink-2' : 'text-ink'}`}
+          className={`bare row-text block w-full min-w-0 h-[var(--line-h)] text-ellipsis bg-transparent outline-none ${priority === 3 && !item.done ? 'font-semibold' : ''} ${item.done || item.indent ? 'text-ink2' : 'text-ink'}`}
         />
         </div>
         {showNotes && (
@@ -134,14 +128,14 @@ export default function ItemRow(p: Props) {
             onKeyDown={(e) => { if (e.key === 'Escape') { e.preventDefault(); titleRef.current?.focus(); } }}
             placeholder="Add Note"
             aria-label={`Notes for “${label}”`}
-            className="bare block w-full resize-none overflow-hidden bg-transparent outline-none text-[13px] leading-[18px] text-muted -mt-2.5 pb-2.5"
+            className="bare block w-full resize-none overflow-hidden bg-transparent outline-none text-[13px] leading-[18px] text-ink2 -mt-2.5 pb-2.5"
           />
         )}
         {when && item.schedule && (
           <button
             onClick={() => p.onOpenDay(item.schedule!.date)}
             aria-label={`Scheduled ${when}. Show in Day view`}
-            className={`flex items-center gap-1 text-[12px] text-muted hover:text-ink pb-2.5 ${showNotes ? '' : '-mt-2'}`}
+            className={`flex items-center gap-1 text-left text-[12px] text-ink2 hover:text-ink pb-2.5 ${showNotes ? '' : '-mt-2'}`}
           >
             <CalendarClock className="w-3.5 h-3.5" aria-hidden />{when}
           </button>
@@ -150,7 +144,7 @@ export default function ItemRow(p: Props) {
 
       {/* Hover actions float over the end of the title so they never take width from it */}
       {hasText && (
-        <div className="absolute right-[140px] md:right-[176px] top-[calc(var(--line-h)/2)] -translate-y-1/2 hidden md:flex items-center pl-3 bg-surface shadow-[-16px_0_12px_-4px_var(--surface)] opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto transition-opacity">
+        <div className="absolute right-[156px] md:right-[196px] top-[calc(var(--line-h)/2)] -translate-y-1/2 hidden md:flex items-center p-0.5 rounded-full border border-line bg-card-solid shadow-float opacity-0 pointer-events-none group-hover:opacity-100 group-hover:pointer-events-auto focus-within:opacity-100 focus-within:pointer-events-auto transition-opacity">
           {!item.done && (
             <RowAction
               label="Schedule Today (or drag onto the Day view)"
@@ -175,20 +169,20 @@ export default function ItemRow(p: Props) {
         </div>
       )}
 
-      <div className="h-[var(--line-h)] w-[76px] md:w-[92px] flex items-center justify-end shrink-0">
+      <div className="h-[var(--line-h)] w-[70px] md:w-[92px] flex items-center justify-end shrink-0">
         {hasText && (
           <button
             onClick={cycleCategory}
             aria-label={`Category: ${item.category}. Change category`}
             title="Change category"
-            className={`chip text-[12px] font-medium px-2 h-[22px] rounded-full whitespace-nowrap ${p.pending ? 'estimating' : ''}`}
+            className={`sky-filter ${p.pending ? 'estimating' : ''}`}
           >
             {item.category}
           </button>
         )}
       </div>
 
-      <div className="h-[var(--line-h)] w-[64px] md:w-[84px] shrink-0 flex justify-end items-center pl-2">
+      <div className="h-[var(--line-h)] w-[56px] md:w-[84px] shrink-0 flex justify-end items-center md:pl-2">
         {editing ? (
           <input
             ref={editRef}
@@ -198,16 +192,16 @@ export default function ItemRow(p: Props) {
             onKeyDown={(e) => { if (e.key === 'Enter') commit(); if (e.key === 'Escape') setEditing(false); }}
             placeholder="45m"
             aria-label="Time estimate"
-            className="w-full h-7 bg-fill rounded-[7px] px-2 text-right tabular text-[14px]"
+            className="sky-input min-h-0 h-8 px-2 text-right font-mono md:text-[13px]"
           />
         ) : p.pending ? (
-          <LoaderCircle className="w-4 h-4 text-muted animate-spin motion-reduce:animate-none" aria-label="Estimating" />
+          <LoaderCircle className="w-4 h-4 text-ink2 animate-spin motion-reduce:animate-none" aria-label="Estimating" />
         ) : hasText ? (
           <button
             onClick={startEdit}
             title={detail || 'Set time manually'}
             aria-label={`Estimate: ${spoken}. Edit estimate`}
-            className={`font-display tabular text-[16px] px-1.5 h-7 rounded-[7px] hover:bg-fill transition-colors ${p.flash ? 'flash' : ''} ${est == null || est === 0 || item.source === 'heuristic' || item.done ? 'text-muted' : 'text-ink'} ${item.source === 'manual' ? 'underline decoration-dotted underline-offset-4' : ''}`}
+            className={`font-mono text-[13px] whitespace-nowrap px-1.5 h-7 rounded-full hover:bg-wash transition-colors ${p.flash ? 'flash' : ''} ${est == null || est === 0 || item.source === 'heuristic' || item.done ? 'text-ink2' : 'text-ink'} ${item.source === 'manual' ? 'underline decoration-dotted underline-offset-4' : ''}`}
           >
             {est == null ? '–' : est === 0 ? '—' : `${item.source === 'heuristic' ? '~' : ''}${fmtMinutes(est, { compact: true })}`}
           </button>
@@ -219,7 +213,7 @@ export default function ItemRow(p: Props) {
 
 function RowAction({ label, onClick, children, ...drag }: { label: string; onClick: () => void; children: React.ReactNode } & Pick<React.ButtonHTMLAttributes<HTMLButtonElement>, 'draggable' | 'onDragStart' | 'onDragEnd'>) {
   return (
-    <button aria-label={label} title={label} onClick={onClick} {...drag} className="w-7 h-7 grid place-items-center rounded-full text-muted hover:text-ink hover:bg-fill">
+    <button aria-label={label} title={label} onClick={onClick} {...drag} className="w-7 h-7 grid place-items-center rounded-full text-ink2 hover:text-ink hover:bg-wash">
       {children}
     </button>
   );

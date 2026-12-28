@@ -325,9 +325,9 @@ export default function App() {
   const showToast = useCallback((text: string) => setToast({ kind: 'info', text }), []);
 
   return (
-    <div className="h-full w-full flex bg-grouped text-ink overflow-hidden">
+    <div className="h-full w-full flex text-ink overflow-hidden">
       {/* Sidebar */}
-      <aside className={`${mobileView === 'list' ? 'flex' : 'hidden'} md:flex w-full ${sidebarCollapsed ? 'md:w-[76px]' : 'md:w-[280px]'} shrink-0 flex-col bg-grouped md:border-r-[0.5px] border-separator`}>
+      <aside className={`${mobileView === 'list' ? 'flex' : 'hidden'} md:flex w-full ${sidebarCollapsed ? 'md:w-[76px]' : 'md:w-[280px]'} shrink-0 flex-col glass md:border-r border-line`}>
         <Sidebar
           collapsed={sidebarCollapsed}
           onToggleCollapsed={toggleSidebar}
@@ -341,7 +341,7 @@ export default function App() {
       </aside>
 
       {/* Editor */}
-      <main className={`${mobileView === 'editor' ? 'flex' : 'hidden'} md:flex flex-1 min-w-0 flex-col bg-surface`}>
+      <main className={`${mobileView === 'editor' ? 'flex' : 'hidden'} md:flex flex-1 min-w-0 flex-col`}>
         {selected ? (
           <Editor
             key={selected.id}
@@ -376,7 +376,7 @@ export default function App() {
       </main>
 
       {/* Ledger (inspector) */}
-      <aside className={`${mobileView === 'ledger' ? 'flex' : 'hidden'} ${ledgerOpen ? 'md:flex' : 'md:hidden'} w-full md:w-[320px] shrink-0 flex-col bg-grouped md:border-l-[0.5px] border-separator`}>
+      <aside className={`${mobileView === 'ledger' ? 'flex' : 'hidden'} ${ledgerOpen ? 'md:flex' : 'md:hidden'} w-full md:w-[320px] shrink-0 flex-col glass md:border-l border-line`}>
         <Ledger
           note={selected}
           notes={notes}
@@ -420,16 +420,18 @@ function creds(s: Settings): Credentials {
 /** Empty screens invite the next action (writing.md). The brand mark lives only here. */
 function EmptyState({ onCreate }: { onCreate: () => void }) {
   return (
-    <div className="flex-1 flex flex-col items-center justify-center text-center px-8">
-      <img src="/favicon.svg" alt="" width={64} height={64} className="mb-5" />
-      <h2 className="font-display text-[28px] font-normal leading-tight tracking-[-0.01em]">Notes that add up</h2>
-      <p className="text-[15px] text-muted mt-1.5 max-w-[300px] leading-snug">
-        Write a list. Every line gets a time estimate, and the ledger adds them up.
-      </p>
-      <button onClick={onCreate} className="tap mt-6 h-11 px-5 rounded-full bg-tint text-on-tint text-[15px] font-semibold hover:opacity-85 active:opacity-70">
-        New Note
-      </button>
-      <p className="text-[12px] text-muted mt-3">or press <kbd>⌘N</kbd></p>
+    <div className="flex-1 grid place-items-center p-4 md:p-8">
+      <div className="sky-empty w-full max-w-[560px]">
+        <img src="/favicon.svg" alt="" width={64} height={64} className="mb-2" />
+        <h2 className="sky-title">Notes that add up</h2>
+        <p className="sky-meta">
+          Write a list. Every line gets a time estimate, and the ledger adds them up.
+        </p>
+        <button onClick={onCreate} className="tap sky-btn mt-2">
+          New Note
+        </button>
+        <p className="sky-caption">or press <kbd>⌘N</kbd></p>
+      </div>
     </div>
   );
 }

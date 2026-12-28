@@ -156,29 +156,29 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
     <div className="flex flex-col flex-1 min-h-0">
       {/* Date navigation */}
       <div className="flex items-center gap-1 px-2.5 pt-1">
-        <button onClick={() => onDate(addDays(date, -1))} aria-label="Previous Day" className="tap w-9 h-9 grid place-items-center rounded-full text-ink hover:bg-fill">
+        <button onClick={() => onDate(addDays(date, -1))} aria-label="Previous Day" className="tap sky-btn sky-btn--quiet sky-btn--sm sky-btn--icon">
           <ChevronLeft className="w-5 h-5" />
         </button>
         <div className="flex-1 text-center min-w-0">
-          <div className="font-display text-[19px] leading-tight truncate">{dayLabel(date, today)}</div>
-          <div className="text-[12px] text-muted truncate">{parseKey(date).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div>
+          <div className="sky-title truncate">{dayLabel(date, today)}</div>
+          <div className="text-[12px] text-ink2 truncate">{parseKey(date).toLocaleDateString(undefined, { weekday: 'long', month: 'long', day: 'numeric' })}</div>
         </div>
-        <button onClick={() => onDate(addDays(date, 1))} aria-label="Next Day" className="tap w-9 h-9 grid place-items-center rounded-full text-ink hover:bg-fill">
+        <button onClick={() => onDate(addDays(date, 1))} aria-label="Next Day" className="tap sky-btn sky-btn--quiet sky-btn--sm sky-btn--icon">
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
       {!isToday && (
-        <div className="text-center -mt-0.5"><button onClick={() => onDate(today)} className="text-[13px] text-ink font-medium underline underline-offset-[3px] decoration-1">Go to Today</button></div>
+        <div className="text-center -mt-0.5"><button onClick={() => onDate(today)} className="sky-link text-[13px] font-medium">Go to Today</button></div>
       )}
 
       {/* Capacity for this day: step through days, adjust each one */}
-      <section aria-label="Capacity" className="mx-4 mt-2 mb-3 card px-4 py-3">
+      <section aria-label="Capacity" className="mx-4 mt-2 mb-3 sky-card px-4 py-3">
         <div className="flex items-center justify-between gap-3">
           <div className="min-w-0">
-            <div className="text-[15px]">Capacity</div>
+            <div className="text-[14px] font-medium">Capacity</div>
             {capacityIsDefault
-              ? <div className="text-[12px] text-muted">Default</div>
-              : <button onClick={() => onCapacity(date, null)} className="text-[12px] text-ink underline underline-offset-[3px] decoration-1">Use Default</button>}
+              ? <div className="text-[12px] text-ink2">Default</div>
+              : <button onClick={() => onCapacity(date, null)} className="sky-link text-[12px]">Use Default</button>}
           </div>
           <Stepper
             label={`Capacity for ${dayLabel(date, today)}`}
@@ -195,13 +195,13 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
           aria-valuemax={capacity}
           aria-valuenow={Math.min(scheduled, capacity)}
           aria-valuetext={over ? `Over by ${fmtMinutes(scheduled - capacity)}` : `${fmtMinutes(scheduled)} of ${fmtMinutes(capacity)} scheduled`}
-          className="h-1.5 mt-3 rounded-full bg-fill overflow-hidden"
+          className="h-2.5 mt-3 rounded-full bg-wash shadow-[inset_0_0_0_1px_var(--line)] overflow-hidden"
         >
-          <div className={`h-full rounded-full transition-[width] duration-300 ${over ? 'bg-danger' : 'bg-tint'}`} style={{ width: `${fill * 100}%` }} />
+          <div className={`h-full rounded-full transition-[width] duration-300 ${over ? 'bg-danger' : 'bg-fill'}`} style={{ width: `${fill * 100}%` }} />
         </div>
-        <div className="flex justify-between mt-1.5 text-[12px] tabular">
-          <span className="text-muted">{fmtMinutes(scheduled)} scheduled</span>
-          <span className={over ? 'text-danger font-medium' : 'text-muted'}>{over ? `Over by ${fmtMinutes(scheduled - capacity)}` : `${fmtMinutes(capacity - scheduled)} free`}</span>
+        <div className="flex justify-between mt-1.5 font-mono text-[12px]">
+          <span className="text-ink2">{fmtMinutes(scheduled)} scheduled</span>
+          <span className={over ? 'text-danger' : 'text-ink2'}>{over ? `Over by ${fmtMinutes(scheduled - capacity)}` : `${fmtMinutes(capacity - scheduled)} free`}</span>
         </div>
       </section>
 
@@ -216,16 +216,16 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
           const d = readDrop(e);
           if (d) unschedule(d.noteId, d.itemId);
         }}
-        className={`mx-4 card transition-shadow ${trayHot ? 'ring-2 ring-tint' : ''}`}
+        className={`mx-4 sky-list transition-shadow ${trayHot ? 'ring-2 ring-fill' : ''}`}
       >
-        <div className="flex items-baseline justify-between px-4 pt-2.5 pb-1">
-          <h3 className="text-[13px] font-semibold text-muted">Unscheduled</h3>
-          <span className="text-[12px] text-muted tabular">{tray.length}</span>
+        <div className="flex items-baseline justify-between px-4 pt-3 pb-2">
+          <h3 className="sky-kicker">Unscheduled</h3>
+          <span className="font-mono text-[12px] text-ink2">{tray.length}</span>
         </div>
         {tray.length === 0 ? (
-          <p className="px-4 pb-3 text-[13px] text-muted">{trayHot ? 'Drop here to take it off the day.' : 'Everything open in this note has a time.'}</p>
+          <p className="px-4 py-3 sky-caption">{trayHot ? 'Drop here to take it off the day.' : 'Everything open in this note has a time.'}</p>
         ) : (
-          <ul className="max-h-[min(30vh,200px)] overflow-y-auto pb-1.5">
+          <ul className="max-h-[min(30vh,200px)] overflow-y-auto py-1">
             {tray.map((i) => {
               const picked = sel?.kind === 'tray' && sel.itemId === i.id;
               return (
@@ -237,12 +237,12 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
                     onClick={() => setSel(picked ? null : { kind: 'tray', noteId: note.id, itemId: i.id })}
                     aria-pressed={picked}
                     aria-label={`${i.text.trim()}, ${fmtMinutes(durationOf(i))}. ${picked ? 'Selected. Tap a time to place it.' : 'Select to place, or drag onto the day.'}`}
-                    className={`w-full flex items-center gap-2.5 min-h-9 px-4 py-1.5 text-left text-[14px] cursor-grab active:cursor-grabbing ${picked ? 'bg-tint-soft' : 'hover:bg-fill'}`}
+                    className={`group w-full flex items-center gap-2.5 min-h-9 px-4 py-1.5 text-left text-[14px] cursor-grab active:cursor-grabbing ${picked ? 'bg-fill text-on-fill' : 'hover:bg-wash'}`}
                   >
                                         <span className="flex-1 truncate">
-                      {!!i.priority && <span className="text-ink font-semibold mr-1" aria-label={`priority ${i.priority}`}>{PRIORITY_MARKS[i.priority]}</span>}{i.text}
+                      {!!i.priority && <span className="font-semibold mr-1" aria-label={`priority ${i.priority}`}>{PRIORITY_MARKS[i.priority]}</span>}{i.text}
                     </span>
-                    <span className="tabular text-[13px] text-muted shrink-0">{i.minutes && i.minutes > 0 ? fmtMinutes(i.minutes, { compact: true }) : '30m?'}</span>
+                    <span className="font-mono text-[12px] text-ink2 group-aria-pressed:text-on-fill shrink-0">{i.minutes && i.minutes > 0 ? fmtMinutes(i.minutes, { compact: true }) : '30m?'}</span>
                   </button>
                 </li>
               );
@@ -256,10 +256,10 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
         <div className="relative mx-4 select-none" style={{ height: DAY_MIN * PX }}>
           {hours.map((h) => (
             <div key={h} className="absolute left-0 right-0 flex items-start" style={{ top: h * HOUR_PX }}>
-              <span className={`w-11 -mt-[7px] pr-2 text-right text-[11px] tabular text-muted ${isToday && Math.abs(nowMin - h * 60) < 12 ? 'invisible' : ''}`}>
+              <span className={`w-11 -mt-[7px] pr-2 text-right text-[11px] font-mono text-ink2 ${isToday && Math.abs(nowMin - h * 60) < 12 ? 'invisible' : ''}`}>
                 {h === 0 ? '' : hourLabel(h)}
               </span>
-              <span className="flex-1 border-t-[0.5px] border-separator" />
+              <span className="flex-1 border-t border-line" />
             </div>
           ))}
 
@@ -305,16 +305,16 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
                   }}
                   aria-pressed={selected}
                   aria-label={`${b.item.text.trim()}${other ? `, from ${b.noteTitle}` : ''}, ${clockRange(b.start, b.start + dur)}${b.item.done ? ', completed' : ''}. Arrow keys move it, Option-arrow changes its length, Delete removes it.`}
-                  className={`group/block day-block absolute rounded-[7px] text-left overflow-hidden px-2 py-[3px] cursor-grab active:cursor-grabbing ${other ? 'other' : ''} ${selected ? 'ring-2 ring-tint z-10' : ''}`}
+                  className={`group/block day-block absolute rounded-(--radius-6) text-left overflow-hidden px-2 py-[2px] cursor-grab active:cursor-grabbing ${other ? 'other' : ''} ${selected ? 'ring-2 ring-fill z-10' : ''}`}
                   style={{ top: b.start * PX + 1, height: h, left: `calc(${(b.col / b.cols) * 100}% + 2px)`, width: `calc(${100 / b.cols}% - 4px)` }}
                 >
-                  <div className={`text-[12px] font-semibold leading-[16px] truncate ${b.item.done ? 'line-through text-muted' : ''}`}>
+                  <div className={`text-[12px] font-medium leading-[16px] truncate ${b.item.done ? 'line-through text-ink2' : ''}`}>
                     {b.item.done && <Check className="inline w-3 h-3 mr-0.5 -mt-px" aria-hidden />}
                     {!!b.item.priority && <span className="font-semibold mr-0.5">{PRIORITY_MARKS[b.item.priority]}</span>}
                     {b.item.text}
                   </div>
-                  {h >= 38 && <div className="text-[11px] leading-[15px] text-ink-2 truncate tabular">{clockRange(b.start, b.start + dur)}{resize?.itemId === b.item.id ? ` · ${fmtMinutes(dur)}` : ''}</div>}
-                  {h >= 54 && other && <div className="text-[11px] leading-[15px] text-muted truncate">{b.noteTitle}</div>}
+                  {h >= 38 && <div className="font-mono text-[11px] leading-[15px] text-ink2 truncate">{clockRange(b.start, b.start + dur)}{resize?.itemId === b.item.id ? ` · ${fmtMinutes(dur)}` : ''}</div>}
+                  {h >= 54 && other && <div className="text-[11px] leading-[15px] text-ink2 truncate">{b.noteTitle}</div>}
                   {/* Bottom edge: drag to change the length, like a Calendar event */}
                   <span
                     aria-hidden
@@ -348,7 +348,7 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
             })}
 
             {preview && (
-              <div aria-hidden className="absolute left-0.5 right-0.5 rounded-[7px] border-[1.5px] border-dashed border-ink bg-tint-soft pointer-events-none px-2 py-[3px] text-[11px] font-medium text-ink tabular z-20"
+              <div aria-hidden className="absolute left-0.5 right-0.5 rounded-(--radius-6) border-[1.5px] border-dashed border-fill bg-wash pointer-events-none px-2 py-[2px] font-mono text-[11px] text-ink z-20"
                 style={{ top: preview.start * PX + 1, height: Math.max(22, preview.dur * PX - 2) }}>
                 {clock(preview.start)}
               </div>
@@ -363,7 +363,7 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
             )}
           </div>
           {isToday && (
-            <span aria-hidden className="absolute left-0 w-11 pr-2 text-right text-[11px] font-semibold tabular text-ink -mt-[7px] pointer-events-none" style={{ top: nowMin * PX }}>
+            <span aria-hidden className="absolute left-0 w-11 pr-2 text-right font-mono text-[11px] font-semibold text-ink -mt-[7px] pointer-events-none" style={{ top: nowMin * PX }}>
               {clock(nowMin).replace(/\s?[AP]M$/i, '')}
             </span>
           )}
@@ -372,26 +372,26 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
 
       {/* Actions for the selection: the non-drag way to do everything */}
       {sel && selItem && (
-        <div className="border-t-[0.5px] border-separator px-3 py-2 flex items-center gap-1.5 safe-pb bg-grouped">
+        <div className="border-t border-line px-3 py-2 flex items-center gap-1.5 safe-pb bg-card-solid">
           <div className="flex-1 min-w-0 px-1">
-            <div className="text-[13px] font-semibold truncate">{selItem.text}</div>
-            <div className="text-[12px] text-muted truncate tabular">
+            <div className="text-[13px] font-medium truncate">{selItem.text}</div>
+            <div className="font-mono text-[11px] text-ink2 truncate">
               {sel.kind === 'block' && selBlock ? `${clockRange(selBlock.start, selBlock.end)} · ${fmtMinutes(selBlock.end - selBlock.start)}` : 'Tap a time to place it.'}
             </div>
           </div>
           {sel.kind === 'tray' ? (
             <>
               <BarButton label="Next Free Time" onClick={placeNextFree}><Wand2 className="w-4 h-4" /></BarButton>
-              <button onClick={() => setSel(null)} className="tap h-8 px-3 rounded-full text-[14px] text-ink hover:bg-fill">Cancel</button>
+              <button onClick={() => setSel(null)} className="tap sky-btn sky-btn--quiet sky-btn--sm">Cancel</button>
             </>
           ) : (
             <>
               <BarButton label="Earlier" onClick={() => nudge(-SNAP)}><ChevronUp className="w-4 h-4" /></BarButton>
               <BarButton label="Later" onClick={() => nudge(SNAP)}><ChevronDown className="w-4 h-4" /></BarButton>
-              <span aria-hidden className="w-px h-5 bg-separator mx-0.5" />
+              <span aria-hidden className="w-px h-5 bg-line mx-0.5" />
               <BarButton label="Shorter" onClick={() => resizeBy(-SNAP)}><Minus className="w-4 h-4" /></BarButton>
               <BarButton label="Longer" onClick={() => resizeBy(SNAP)}><Plus className="w-4 h-4" /></BarButton>
-              <span aria-hidden className="w-px h-5 bg-separator mx-0.5" />
+              <span aria-hidden className="w-px h-5 bg-line mx-0.5" />
               <BarButton label="Remove from Day" destructive onClick={() => selBlock && unschedule(selBlock.noteId, selBlock.item.id)}><CalendarX2 className="w-4 h-4" /></BarButton>
             </>
           )}
@@ -405,7 +405,7 @@ export default function DayView({ note, notes, date, onDate, capacity, capacityI
 function BarButton({ label, onClick, destructive, children }: { label: string; onClick: () => void; destructive?: boolean; children: React.ReactNode }) {
   return (
     <button onClick={onClick} aria-label={label} title={label}
-      className={`tap h-8 min-w-8 px-2 grid place-items-center rounded-full bg-fill hover:bg-fill-2 ${destructive ? 'text-danger' : 'text-ink'}`}>
+      className={`tap h-8 min-w-8 px-1.5 grid place-items-center rounded-full border border-line bg-card hover:border-line-strong ${destructive ? 'text-danger' : 'text-ink'}`}>
       {children}
     </button>
   );

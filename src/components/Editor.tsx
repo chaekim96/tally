@@ -193,11 +193,11 @@ export default function Editor(p: Props) {
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); focus(note.items[0]?.id); } }}
             placeholder={longDate(note.date)}
             aria-label="Note title"
-            className="bare w-full bg-transparent outline-none font-display text-[30px] md:text-[34px] leading-tight font-normal tracking-[-0.015em] pt-1"
+            className="bare sky-subhead w-full bg-transparent outline-none pt-1"
           />
-          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-[13px] text-muted tabular">
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 mt-1 text-[13px] text-ink2 tabular-nums">
             {/* The note's day: a native date picker (pickers.md: prefer system pickers) */}
-            <label className="relative inline-flex items-center gap-1 rounded-[6px] hover:text-ink focus-within:text-ink cursor-pointer">
+            <label className="relative inline-flex items-center gap-1 rounded-(--radius-6) hover:text-ink focus-within:text-ink focus-within:outline-2 focus-within:outline-fill focus-within:outline-offset-3 cursor-pointer">
               <CalendarDays className="w-3.5 h-3.5" aria-hidden />
               <span>{longDate(note.date)}</span>
               <input
@@ -214,14 +214,15 @@ export default function Editor(p: Props) {
             <DayPager notes={p.dayNotes} currentId={note.id} onSelect={p.onSelectNote} onNew={p.onNewNoteForDay} />
           </div>
 
-          {/* Column headings; the estimate heading sorts, like a Mac table (lists-and-tables.md › Desktop) */}
-          <div className="mt-5 flex items-center h-7 text-[12px] font-medium text-muted border-b-[0.5px] border-separator">
-            <span className="pl-[42px]">Item</span>
-            <span className="ml-auto w-[76px] md:w-[92px] text-right">Category</span>
+          {/* The note as a Sky list: column headings (the estimate heading sorts), one row per line, then Add Item */}
+          <div className="mt-5 pb-1 border border-line rounded-(--radius-24) bg-card shadow-(--edge)">
+          <div className="flex items-center h-10 pl-1 pr-1.5 md:px-4 text-[12px] md:text-[13px] font-medium text-ink2">
+            <span className="pl-9 md:pl-[42px]">Item</span>
+            <span className="ml-auto w-[70px] md:w-[92px] pr-1 md:pr-0 text-right">Category</span>
             <button
               onClick={() => p.onSort(NEXT_SORT[sortMode])}
               aria-label={`Sort by estimate. Currently ${SORT_LABEL[sortMode]}`}
-              className={`w-[64px] md:w-[84px] h-7 flex items-center justify-end gap-0.5 rounded-[6px] hover:text-ink ${sortMode === 'longest' || sortMode === 'shortest' ? 'text-ink' : ''}`}
+              className={`w-[56px] md:w-[84px] h-7 flex items-center justify-end gap-0.5 rounded-full hover:text-ink ${sortMode === 'longest' || sortMode === 'shortest' ? 'text-ink' : ''}`}
             >
               Estimate
               {sortMode === 'longest' && <ArrowDown className="w-3 h-3" strokeWidth={2.25} aria-hidden />}
@@ -253,33 +254,36 @@ export default function Editor(p: Props) {
             />
           ))}
           {sortMode === 'original' && !hideDone && (
-            <button onClick={append} className="tap mt-1 h-11 pl-1 pr-3 flex items-center gap-2.5 text-[15px] text-ink rounded-[8px] hover:bg-fill">
-              <Plus className="w-[18px] h-[18px]" strokeWidth={2} /> Add Item
-            </button>
+            <div className="border-t border-line pt-1 px-1 md:px-3">
+              <button onClick={append} className="tap sky-btn sky-btn--quiet px-2.5 text-ink gap-2.5">
+                <Plus className="w-[18px] h-[18px]" strokeWidth={2} /> Add Item
+              </button>
+            </div>
           )}
           {visible.length === 0 && hideDone && (
-            <p className="py-10 text-center text-[15px] text-muted">All items are completed.</p>
+            <p className="border-t border-line py-10 text-center sky-meta">All items are completed.</p>
           )}
+          </div>
         </div>
       </div>
 
       {/* Scroll edge + floating toolbar: the functional layer, the only place glass is used */}
       <div aria-hidden className="scroll-edge pointer-events-none absolute inset-x-0 top-0" />
       <div className="absolute inset-x-0 top-0 h-[var(--toolbar-h)] safe-pt px-3 md:px-4 flex items-center gap-2 pointer-events-none">
-        <div className="md:hidden glass rounded-full pointer-events-auto">
+        <div className="md:hidden glass glass-float rounded-full p-0.5 pointer-events-auto">
           <ToolButton label="Notes" onClick={p.onBack}><ChevronLeft className="w-5 h-5" /></ToolButton>
         </div>
-        <div aria-hidden={!titleHidden} className={`flex-1 min-w-0 text-center md:text-left md:pl-4 text-[15px] font-semibold truncate transition-opacity duration-200 ${titleHidden ? 'opacity-100' : 'opacity-0'}`}>
+        <div aria-hidden={!titleHidden} className={`flex-1 min-w-0 text-center md:text-left md:pl-4 text-[15px] font-medium truncate transition-opacity duration-200 ${titleHidden ? 'opacity-100' : 'opacity-0'}`}>
           {title}
         </div>
-        <div className="glass rounded-full flex items-center p-0.5 pointer-events-auto">
+        <div className="glass glass-float rounded-full flex items-center p-0.5 pointer-events-auto">
           <ToolButton label={p.ledgerOpen ? 'Hide Ledger' : 'Show Ledger'} active={p.ledgerOpen} onClick={p.onToggleLedger}>
             <PanelRight className="w-[18px] h-[18px]" />
           </ToolButton>
           <Menu
             label="More"
             trigger={<Ellipsis className="w-5 h-5" />}
-            triggerClassName="tap w-9 h-9 grid place-items-center rounded-full text-ink hover:bg-fill"
+            triggerClassName="tap sky-btn sky-btn--quiet sky-btn--sm sky-btn--icon"
             entries={[
               { kind: 'section', label: 'Sort By' },
               ...(['original', 'priority', 'longest', 'shortest'] as SortMode[]).map((m) => ({
@@ -312,7 +316,7 @@ export default function Editor(p: Props) {
 /** Step through the notes for one day ("2 of 3"), or add another for that day. */
 function DayPager({ notes, currentId, onSelect, onNew }: { notes: Note[]; currentId: string; onSelect: (id: string) => void; onNew: () => void }) {
   const i = notes.findIndex((n) => n.id === currentId);
-  const btn = 'tap w-7 h-7 grid place-items-center rounded-full text-ink hover:bg-fill disabled:text-muted disabled:opacity-40 disabled:hover:bg-transparent';
+  const btn = 'tap w-7 h-7 grid place-items-center rounded-full text-ink hover:bg-wash disabled:text-ink2 disabled:opacity-40 disabled:hover:bg-transparent';
   return (
     <div role="group" aria-label="Notes for this day" className="ml-auto flex items-center gap-0.5">
       {notes.length > 1 && (
@@ -320,13 +324,13 @@ function DayPager({ notes, currentId, onSelect, onNew }: { notes: Note[]; curren
           <button className={btn} disabled={i <= 0} onClick={() => onSelect(notes[i - 1].id)} aria-label="Previous Note for This Day">
             <ChevronLeft className="w-4 h-4" />
           </button>
-          <span className="text-[13px] text-muted tabular px-0.5" aria-live="polite">{i + 1} of {notes.length}</span>
+          <span className="font-mono text-[12px] text-ink2 px-0.5" aria-live="polite">{i + 1} of {notes.length}</span>
           <button className={btn} disabled={i >= notes.length - 1} onClick={() => onSelect(notes[i + 1].id)} aria-label="Next Note for This Day">
             <ChevronRight className="w-4 h-4" />
           </button>
         </>
       )}
-      <button onClick={onNew} title="New Note for This Day" aria-label="New Note for This Day" className="tap h-7 pl-1.5 pr-2 rounded-full flex items-center gap-1 text-[13px] text-ink hover:bg-fill">
+      <button onClick={onNew} title="New Note for This Day" aria-label="New Note for This Day" className="tap h-7 pl-1.5 pr-2 rounded-full flex items-center gap-1 text-[13px] font-medium text-ink hover:bg-wash">
         <Plus className="w-3.5 h-3.5" strokeWidth={2.25} />{notes.length > 1 ? '' : 'Note'}
       </button>
     </div>
