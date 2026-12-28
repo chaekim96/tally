@@ -10,7 +10,7 @@ Anything marked **TBD** needs my input. Nothing here is guessed: if the repo doe
 | One-line pitch | Notes that add up: every line of a to-do list gets a time estimate, so the list becomes an honest picture of the day. |
 | Owner | Chae Kim |
 | Builder | Claude Code |
-| Theme | Its own: ink on near-white, Fraunces titles, Poppins body. Closest to Paper (see [design system](https://github.com/chaekim96/product-blueprint/blob/main/design-system.md)) |
+| Theme | Sky Product, my shared design system: a sky gradient, ink text, blue for what's active, Poppins throughout |
 | Mark accent | `#ff3b30` (see [accents in use](https://github.com/chaekim96/product-blueprint/blob/main/brand/marks.md#accents-in-use)) |
 | Portfolio page | `/projects/tally` |
 | Loop | 1 (Timely was the first take on the idea) |
@@ -95,11 +95,11 @@ Anything marked **TBD** needs my input. Nothing here is guessed: if the repo doe
 
 ## 3. Design
 
-**Theme:** Tally's own. Ink and near-white, Fraunces for titles and Poppins for body, applied 2026-10-11. The layout follows Apple's Human Interface Guidelines (commit of 2026-09-27): sidebar, editor and Ledger in three columns. Appearance follows the system's light or dark setting.
+**Theme:** Sky Product, my shared design system, applied 2026-12-27. A sky gradient sits behind frosted panels, with the list in a rounded card. It replaced Tally's own theme (ink on near-white, with Fraunces titles) from 2026-10-11. The layout follows Apple's Human Interface Guidelines (commit of 2026-09-27): sidebar, editor and Ledger in three columns. Appearance follows the system's light or dark setting.
 
-**Accent color (token):** TBD (the app's tint token)
+**Accent color (token):** `--fill`, `#0b63b8` in light and `#6bbcff` in dark. It marks what's active: the current note and tab, checked boxes and time meters. Primary buttons use `--ink`. Tokens are in [src/sky.css](../src/sky.css). The build mark keeps its own accent, below.
 
-**Font:** Fraunces (titles), Poppins (body)
+**Font:** Poppins (titles and body), the system mono font for most times and counts
 
 **Key screens:**
 
@@ -134,7 +134,7 @@ Not scored yet. Score with the [design rubric](https://github.com/chaekim96/prod
 
 | Brand check | Pass? |
 | --- | --- |
-| The product uses its own theme, not my Stamp look | Yes |
+| The product uses its own theme, not my Stamp look | Not Stamp, but no longer its own: it uses Sky Product, which is shared across my products |
 | The brush name mark doesn't appear anywhere in the product | Yes (removed 2026-10-26) |
 | The mark passes `npm run check:mark` | Yes |
 
@@ -237,7 +237,7 @@ One thing seen while checking G4: offline, "Gym (1h)" kept its hour but was file
 | Mark `assets/img/brand/tally.svg`, accent added to marks.md | Yes | `#ff3b30` |
 | Share card and touch icon rendered | Yes | |
 | Profile README row | Yes | "Seeing your own work" |
-| Sample data labeled in every screenshot | Yes | README, 2026-12-18. TBD: confirm none of the sample notes are real. |
+| Sample data labeled in every screenshot | Yes | README, 2026-12-18; screenshots retaken 2026-12-27 with the same sample notes. TBD: confirm none of the sample notes are real. |
 | Status is honest | Yes | README Status section: no sync, no automated tests |
 
 ---
@@ -253,6 +253,7 @@ Filled in from commits and the README. The options I weighed at the time weren't
 | 2026-09-22 | Check that `api/` functions load under real Node before deploy | Not recorded | Imports Vite accepted failed once deployed |
 | 2026-09-27 | Follow Apple's Human Interface Guidelines for the UI | Not recorded | TBD |
 | 2026-09-28 | Notes belong to a day, with per-day capacity | Not recorded | TBD |
+| 2026-12-27 | Replace Tally's own theme with Sky Product | Not recorded | One design system across all my products |
 
 ## Results and next loop
 
@@ -269,3 +270,4 @@ Filled in from commits and the README. The options I weighed at the time weren't
 | Date | Loop | Change |
 | --- | --- | --- |
 | 2026-12-24 | 1 | PRD written after the fact from the code, history and case page. G4 checked on a local build. |
+| 2026-12-27 | 1 | Theme, accent and font updated for the Sky Product restyle. README screenshots retaken. G4 not rerun. |
