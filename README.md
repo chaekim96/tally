@@ -38,6 +38,10 @@ Screenshots use sample data: the notes and tasks are made up for the demo.
 
 ## What it does
 
+![Demo with sample tasks: five lines typed into a new note each get an estimate and a category, the Summary shows 3h 55m remaining, and three items are placed on the Day view at 9:15, 10:15 and 11:15](docs/demo.gif)
+
+<sub>Sample tasks, recorded with no API key, so these are the offline estimates (marked `~`). With a key, Claude writes the estimates.</sub>
+
 - **Write like a list.** Title + lines. `Enter` for a new line, `Tab` to make a
   sub-task, `⌘Enter` to check something off.
 - **Notes belong to a day.** A new note is titled with its date ("Monday,
